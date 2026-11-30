@@ -350,7 +350,7 @@ static lo_message make_lo_message(SCM rest)
 		if ( scm_is_true(scm_exact_integer_p(item)) ) {
 			lo_message_add_int32(message, scm_to_int(item));
 		} else if ( scm_is_true(scm_real_p(item)) ) {
-			lo_message_add_double(message, scm_to_double(item));
+			lo_message_add_float(message, (float) scm_to_double(item));
 		} else if ( scm_is_true(scm_string_p(item)) ) {
 			lo_message_add_string(message, scm_to_utf8_stringn(item, NULL));
 		} else if ( scm_is_true(scm_symbol_p(item)) ) {
